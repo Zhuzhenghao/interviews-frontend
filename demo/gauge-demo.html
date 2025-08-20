@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gauge Demo</title>
+    <style>
+      #gauge-container {
+        width: 400px;
+        height: 200px;
+        position: relative;
+        overflow: hidden; /* This is important to contain the gauge-base */
+        background: #fff; /* Set a background for the container */
+      }
+
+      .gauge-base {
+        width: 100%;
+        height: 100%; /* double the height to make it a full circle inside */
+        background: conic-gradient(
+          from -90deg at center bottom,
+          #4caf50 0deg,
+          #ffeb3b 60deg,
+          #f44336 120deg,
+          #f44336 180deg
+        );
+        border-top-left-radius: 400px; /* Adjust radius to match the container width */
+        border-top-right-radius: 400px;
+        position: absolute;
+        bottom: 0; /* Align it to the bottom */
+        left: 0;
+        z-index: 1;
+      }
+
+      .gauge-mask {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        bottom: 0; /* Align it to the bottom */
+        left: 0;
+        z-index: 2;
+        background: #fff; /* Semi-transparent white */
+        /* This will be used to create the gauge effect */
+        /* border-radius: 400px 400px 0 0; */
+        clip-path: polygon(
+          50% 100%,
+          0 0,
+          100% 0
+        ); /* Start with a point at the bottom center */
+        /* The clip-path will be set by JavaScript */
+        /* transform-origin: center bottom; */
+        transition: clip-path 0.4s ease-out; /* Smooth transition for the mask */
+      }
+
+      .gauge-inner {
+        width: 80%;
+        height: 80%; /* double the height to make it a full circle inside */
+        background: white;
+        border-top-left-radius: 400px; /* Adjust radius to match inner circle */
+        border-top-right-radius: 400px;
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        left: 0;
+        margin: auto;
+        z-index: 3;
+      }
+
+      .needle {
+        width: 4px;
+        height: 100px;
+        background: black;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform-origin: bottom center;
+        transform: rotate(0deg);
+        z-index: 4;
+        transition: transform 0.4s ease-out;
+      }
+
+      #ticks {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        z-index: 5;
+      }
+
+      .tick {
+        width: 2px;
+        height: 10px;
+        background: black;
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform-origin: bottom center;
+        z-index: 5;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <h1>Gauge Demo</h1>
+      <div id="gauge-container">
+        <div class="gauge-base"></div>
+        <div class="gauge-mask" id="gauge-mask"></div>
+        <div class="gauge-inner"></div>
+        <div class="needle" id="needle"></div>
+        <div id="ticks"></div>
+      </div>
+    </div>
+
+    <script>
+      const tickContainer = document.getElementById('ticks');
+      const totalTicks = 19; // 0 ~ 180 every 10deg
+      for (let i = 0; i < totalTicks; i++) {
+        const angle = -90 + i * 10;
+        const tick = document.createElement('div');
+        tick.className = 'tick';
+        tick.style.transform = `rotate(${angle}deg) translateY(-190px)`;
+        tickContainer.appendChild(tick);
+      }
+      function setNeedle(value) {
+        const needle = document.getElementById('needle');
+        const mask = document.getElementById('gauge-mask');
+
+        const angle = -90 + (value / 100) * 180; // -90deg 到 90deg
+
+        // 设置指针角度
+        needle.style.transform = `rotate(${angle}deg)`;
+
+        // 构建 clip-path polygon 点
+        const polygon = ['50% 100%']; // 起点：底部中心
+        const steps = 180; // 控制精细度
+
+        const theta = (value / 100) * 180; // 计算角度
+
+        console.log(theta);
+
+        for (let i = theta; i <= 180; i++) {
+          const a = (i * Math.PI) / 180; // 从 -90° 顺时针
+          const x = 50 - 50 * Math.cos(a); // 圆心(50, 100)
+          const y = 100 - 100 * Math.sin(a); // y轴向下
+          polygon.push(`${x}% ${y}%`);
+        }
+
+        mask.style.clipPath = `polygon(${polygon.join(', ')})`;
+      }
+
+      function animateNeedle(targetValue, duration = 500) {
+        const start = performance.now();
+        const initialValue = currentValue;
+        const delta = targetValue - initialValue;
+
+        function animate(time) {
+          const elapsed = time - start;
+          const progress = Math.min(elapsed / duration, 1);
+          const value = initialValue + delta * progress;
+
+          setNeedle(value); // 你已有的更新逻辑
+
+          if (progress < 1) {
+            requestAnimationFrame(animate);
+          } else {
+            currentValue = targetValue;
+          }
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      let currentValue = 0;
+      animateNeedle(100, 1000); // 初始化指针位置
+
+      // for (let i = 0; i <= 100; i += 10) {
+      //   setTimeout(() => {
+      //     currentValue = i; // 更新当前值
+      //     console.log(`Setting needle to ${i}`);
+      //     animateNeedle(i, i*1000);
+      //   }, i * 100); // 每隔100ms更新一次
+      // }
+    </script>
+  </body>
+</html>

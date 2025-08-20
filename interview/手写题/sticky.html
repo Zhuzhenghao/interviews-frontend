@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .banner {
+        height: 1500px;
+        background: lightblue;
+      }
+
+      .box {
+        height: 700px;
+        position: sticky;
+        transition: transform 0.1s ease;
+      }
+
+      .box-1 {
+        top: 0;
+        background: lightcoral;
+      }
+      .box-2 {
+        top: 40px;
+        background: lightgreen;
+      }
+      .box-3 {
+        top: 80px;
+        background: lightcyan;
+      }
+      .box-4 {
+        top: 120px;
+        background: lightgray;
+      }
+
+      .footer {
+        height: 1200px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="banner"></div>
+    <div id="root">
+      <div class="box box-1" id="box1">box1</div>
+      <div class="box box-2" id="box2">box2</div>
+      <div class="box box-3" id="box3">box3</div>
+      <div class="box box-4" id="box4">box4</div>
+    </div>
+    <div class="footer"></div>
+
+    <script>
+      const box1 = document.getElementById('box1');
+      const box2 = document.getElementById('box2');
+      const box3 = document.getElementById('box3');
+      const box4 = document.getElementById('box4');
+
+      let dis = -1;
+
+      // 定义缩放逻辑函数
+      const applyScaleEffect = (
+        box,
+        targetBox,
+        minScale = 0.9,
+        maxScale = 1,
+        triggerOffset = 300,
+        scrollFactor = 5000
+      ) => {
+        const targetRect = targetBox.getBoundingClientRect();
+        const distanceFromTop = targetRect.top;
+        const scrollDistance = window.scrollY;
+
+        // 当目标元素距离视窗顶部 <= 300px 时，开始缩放 box
+        if (distanceFromTop <= triggerOffset) {
+          if (dis < 0) {
+            dis = scrollDistance;
+          }
+          console.log(scrollDistance, dis);
+          // 将滚动距离映射到 scaleValue 范围 [0.8, 1]
+          
+
+          const scaleValue = 1 - (scrollDistance - dis)*0.00005;
+          console.log(`ScaleX: ${scaleValue}`);
+          box.style.transform = `scaleX(${scaleValue})`;
+        }
+      };
+
+      // 监听滚动事件
+      window.addEventListener('scroll', () => {
+        applyScaleEffect(box1, box2); // 使 box1 根据 box2 的位置缩放
+        // applyScaleEffect(box2, box3); // 使 box2 根据 box3 的位置缩放
+        // applyScaleEffect(box3, box4); // 使 box3 根据 box4 的位置缩放
+      });
+    </script>
+  </body>
+</html>

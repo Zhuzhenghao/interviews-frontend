@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Strong Parallax Demo - Optimized</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 3000px;
+      overflow-x: hidden;
+      background: linear-gradient(#87CEEB, #ffffff);
+      font-family: Arial, sans-serif;
+    }
+
+    .layer {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100vh;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center bottom;
+      pointer-events: none;
+      will-change: transform;
+      transition: filter 0.3s ease;
+    }
+
+    .layer.bg {
+      background-image: url('https://cdn.pixabay.com/photo/2025/05/07/18/46/lake-9585821_1280.jpg');
+      z-index: 1;
+      filter: blur(2px);
+      opacity: 0.7;
+    }
+
+    .layer.mountain1 {
+      background-image: url('https://cdn.pixabay.com/photo/2025/01/12/15/00/sea-turtle-9328500_960_720.jpg');
+      z-index: 2;
+    }
+
+    .layer.mountain2 {
+      background-image: url('https://cdn.pixabay.com/photo/2025/05/07/19/13/soap-bubbles-9585871_960_720.jpg');
+      z-index: 3;
+    }
+
+    .layer.foreground {
+      background-image: url('https://cdn.pixabay.com/photo/2025/04/25/12/26/rhinoceros-9558888_1280.jpg');
+      z-index: 4;
+    }
+
+    .content {
+      position: relative;
+      z-index: 10;
+      padding-top: 120vh;
+      text-align: center;
+      font-size: 2rem;
+      color: #333;
+      background: rgba(255, 255, 255, 0.8);
+      max-width: 600px;
+      margin: 0 auto;
+      border-radius: 10px;
+      padding: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="layer bg" data-speed="0.1"></div>
+  <div class="layer mountain1" data-speed="0.3"></div>
+  <div class="layer mountain2" data-speed="0.5"></div>
+  <div class="layer foreground" data-speed="0.8"></div>
+
+  <div class="content">
+    <p>滚动页面，看看视觉差效果！</p>
+    <p>前景和背景滚动速度不同，营造出强烈的深度感。</p>
+  </div>
+
+  <script>
+    const layers = document.querySelectorAll('.layer');
+    let ticking = false;
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const scrollY = window.scrollY;
+          layers.forEach(layer => {
+            const speed = parseFloat(layer.dataset.speed);
+            layer.style.transform = `translateY(${scrollY * speed * -1}px)`;
+          });
+          ticking = false;
+        });
+        ticking = true;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GSAP Parallax</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      font-family: sans-serif;
+    }
+
+    section {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 3rem;
+      color: white;
+      z-index: 1;
+    }
+
+    .bg {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .layer {
+      position: absolute;
+      width: 100%;
+      height: 100vh;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      will-change: transform;
+    }
+
+    #layer1 {
+      background-image: url('https://cdn.pixabay.com/photo/2025/04/25/12/26/rhinoceros-9558888_1280.jpg');
+      z-index: 1;
+    }
+
+    #layer2 {
+      background-image: url('https://cdn.pixabay.com/photo/2025/05/07/18/46/lake-9585821_1280.jpg');
+      z-index: 2;
+    }
+
+    #layer3 {
+      background-image: url('https://cdn.pixabay.com/photo/2025/01/12/15/00/sea-turtle-9328500_960_720.jpg');
+      z-index: 3;
+    }
+
+    .content {
+      position: relative;
+      z-index: 10;
+      padding: 50vh 0;
+      text-align: center;
+      background-color: rgba(0,0,0,0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="layer1" class="layer" data-speed="0.2"></div>
+  <div id="layer2" class="layer" data-speed="0.4"></div>
+  <div id="layer3" class="layer" data-speed="0.6"></div>
+
+  <section class="content">
+    <p>滚动查看真正的视觉差效果</p>
+  </section>
+
+  <section class="content">
+    <p>背景层在不同速度下移动</p>
+  </section>
+
+  <section class="content">
+    <p>这就是你想要的效果</p>
+  </section>
+
+  <script>
+    gsap.utils.toArray('.layer').forEach(layer => {
+      const speed = layer.dataset.speed;
+
+      gsap.to(layer, {
+        y: () => -(window.innerHeight * speed),
+        ease: "none",
+        scrollTrigger: {
+          trigger: layer,
+          start: "top top",
+          end: "bottom top",
+          scrub: true
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

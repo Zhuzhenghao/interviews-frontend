@@ -1,0 +1,31 @@
+body {
+  margin: 0;
+}
+
+.card {
+  position: relative;
+  height: 0;
+  padding-bottom: 50%;
+  background: lightpink;
+}
+
+.child {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.panel {
+  margin-top: 20px;
+  position: relative;
+  height: 400px;
+  background: lightblue;
+}
+
+.panel-content {
+  position: absolute;
+  width: 100%;
+  height: 50%;
+  background: lightpink;
+}

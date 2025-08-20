@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="app">
+      <h1>{{title}}</h1>
+      <h2>{{name}}</h2>
+    </div>
+    <script type="module">
+      import Vue from './core.js';
+
+      let instance = new Vue({
+        el: '#app',
+        data: {
+          title: 'hello world',
+          name: 'foo',
+        },
+      });
+
+      console.log(instance);
+
+      window.setTimeout(() => {
+        instance.title = '你好';
+      }, 2000);
+
+      window.setTimeout(() => {
+        instance.name = 'canfoo';
+      }, 2500);
+    </script>
+  </body>
+</html>

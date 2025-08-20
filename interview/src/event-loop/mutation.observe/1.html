@@ -1,0 +1,14 @@
+<div contenteditable id="elem">Click and <b>edit</b>, please</div>
+
+<script>
+  let observer = new MutationObserver((mutationRecords) => {
+    console.log(mutationRecords); // console.log(the changes)
+  });
+
+  // observe everything except attributes
+  observer.observe(elem, {
+    childList: true, // observe direct children
+    subtree: true, // and lower descendants too
+    characterDataOldValue: true, // pass old data to callback
+  });
+</script>

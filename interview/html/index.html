@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hover and Position</title>
+<style>
+  .container {
+    display: flex;
+  }
+  .box {
+    width: 100px;
+    height: 100px;
+    margin: 10px;
+    background-color: lightblue;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="box" id="box1">Box 1</div>
+  <div class="box" id="box2">Box 2</div>
+  <div class="box" id="box3">Box 3</div>
+  <!-- 添加更多的 div 元素 -->
+</div>
+
+<script>
+// 获取所有的 box 元素
+const boxes = document.querySelectorAll('.box');
+
+// 为每个 box 元素添加鼠标悬停事件监听器
+boxes.forEach(box => {
+  box.addEventListener('mouseover', function(event) {
+    // 获取悬停的 div 元素
+    const hoveredBox = event.target;
+    
+    // 计算悬停的 div 元素的左上角位置
+    const position = {
+      top: hoveredBox.offsetTop,
+      left: hoveredBox.offsetLeft
+    };
+    
+    // 输出悬停的 div 元素的位置
+    console.log('Hovered Box Position:', position);
+  });
+});
+</script>
+</body>
+</html>

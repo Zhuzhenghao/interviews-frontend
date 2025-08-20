@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./index.css" />
+  </head>
+  <body>
+    <h2>如何实现让div垂直居中，左右10px，高度始终是宽度的一半</h2>
+    <p>
+      1.使用 padding-bottom:50%//父元素width的一半
+      (延伸:css的margin,padding百分比是相对于父元素的width来计算的)
+    </p>
+    <p>
+      2.使用子绝父相下,子元素的百分比宽高为父元素的(content+padding)值
+      (延伸：如果子元素不是绝对定位，那宽高设为百分比是相对于父元素的宽高，标准盒模型下是content,
+      IE盒模型是content+padding+border.)
+    </p>
+
+    <div class="card">
+      <div class="child">hhh</div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-content"></div>
+    </div>
+  </body>
+</html>

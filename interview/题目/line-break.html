@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .linebreaks {
+        white-space: pre;
+      }
+    </style>
+  </head>
+  <body>
+    <p>something \n and a newline</p>
+    <textarea>something \n and a newline</textarea>
+    <pre>something \n and a newline</pre>
+    <div id="linebreaks" class="linebreaks">something \n and a newline</div>
+
+    <div class="" id="test"></div>
+    <script>
+      $el = document.querySelector('#linebreaks');
+
+      // $el.html($el.html().replace(/\\n/g, '\n'));
+      let str = 'hello\\nworld\\n';
+      document.querySelector('#test').innerHTML = JSON.parse(`"${str}"`);
+    </script>
+  </body>
+</html>

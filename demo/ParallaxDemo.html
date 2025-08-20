@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS Parallax Demo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      font-family: sans-serif;
+    }
+
+    .parallax-section {
+      height: 100vh;
+      background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1350&q=80');
+      background-attachment: fixed; /* 关键属性 */
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+
+    .content-section {
+      height: 100vh;
+      background-color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="content-section">
+    <p>欢迎来到视觉差页面</p>
+  </div>
+
+  <div class="parallax-section"></div>
+
+  <div class="content-section">
+    <p>这是第二个内容区</p>
+  </div>
+
+  <div class="parallax-section" style="background-image: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1350&q=80');"></div>
+
+  <div class="content-section">
+    <p>页面结束</p>
+  </div>
+
+</body>
+</html>
